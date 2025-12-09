@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal: Holland Family Home Services</title>
+    <style>
+        :root {
+            --primary: #1a2a3a;
+            --accent: #d35400;
+            --bg: #f0f2f5;
+            --text: #333;
+            --light-gray: #f8f9fa;
+            --border-color: #e1e4e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-radius: 12px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .brand-section { flex: 1; }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .company-details { font-size: 14px; color: #555; }
+        .company-details span { display: block; margin-bottom: 2px; }
+
+        .document-info { text-align: right; flex: 1; }
+
+        .proposal-badge {
+            background-color: var(--accent);
+            color: white;
+            padding: 6px 12px;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .info-group { margin-bottom: 12px; }
+        .info-label { font-size: 11px; text-transform: uppercase; color: #888; font-weight: 600; display: block; }
+        .info-value { font-size: 16px; font-weight: 600; color: #222; }
+
+        /* --- SECTIONS --- */
+        .section-header { display: flex; align-items: center; margin-bottom: 20px; margin-top: 40px; }
+        .section-title { font-size: 18px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin: 0; }
+        .section-line { flex-grow: 1; height: 1px; background-color: var(--border-color); margin-left: 15px; }
+        
+        .scope-text { color: #555; margin-bottom: 25px; }
+
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
+        .detail-box { background: var(--light-gray); padding: 20px; border-radius: 6px; border-left: 4px solid var(--accent); }
+        .detail-box strong { display: block; color: var(--primary); margin-bottom: 10px; font-size: 15px; }
+        .detail-box ul { margin: 0; padding-left: 20px; font-size: 14px; color: #444; }
+
+        /* --- OPTIONS --- */
+        .options-wrapper { border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+        .option-group { padding: 25px; border-bottom: 1px solid var(--border-color); background: #fff; }
+        .option-group:last-child { border-bottom: none; }
+        .option-title { margin: 0 0 15px 0; color: var(--primary); font-weight: 700; font-size: 15px; }
+
+        .radio-label { display: flex; align-items: flex-start; cursor: pointer; margin-bottom: 12px; }
+        .radio-label input { margin-top: 4px; margin-right: 12px; }
+        .radio-text { display: flex; flex-direction: column; }
+        .main-text { font-weight: 600; color: #333; font-size: 15px; }
+        .sub-text { font-size: 13px; color: #777; margin-top: 2px; }
+
+        input[disabled] + div .main-text { color: #aaa; text-decoration: line-through; }
+        input[disabled] + div .sub-text { color: #ccc; }
+
+        /* --- TOTALS --- */
+        .total-section { background-color: var(--light-gray); padding: 30px; border-radius: 8px; margin-top: 40px; }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; color: #555; }
+        .total-row.final { margin-top: 20px; padding-top: 20px; border-top: 2px solid #ddd; color: var(--primary); font-weight: 800; font-size: 24px; align-items: center; }
+
+        /* --- SIGNATURES --- */
+        .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 60px; }
+        .sign-box { border-top: 1px solid #333; padding-top: 10px; }
+        .sign-name { font-weight: 700; color: var(--primary); display: block; }
+        .sign-role { font-size: 13px; color: #777; }
+
+        /* --- APPENDIX & PRINT --- */
+        .appendix { margin-top: 80px; page-break-before: always; }
+        .appendix h4 { color: #666; text-transform: uppercase; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px; border: 1px solid var(--border-color); }
+        th { background-color: var(--light-gray); font-weight: 600; color: var(--primary); text-align: left; padding: 12px; border-bottom: 1px solid var(--border-color); }
+        td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); color: #444; }
+
+        /* Helper class to hide rows */
+        .hidden-row { display: none; }
+
+        /* Returns Row Styling */
+        .returns-row { background-color: #fff8f5; }
+        .returns-row td { color: var(--accent); }
+        .returns-header { background-color: #fcece4; color: var(--accent); font-weight: bold; font-style: italic; }
+
+        .print-btn { display: block; width: 100%; text-align: center; margin-top: 40px; background: var(--primary); color: white; padding: 18px; text-decoration: none; font-weight: 700; border-radius: 8px; cursor: pointer; border: none; font-size: 16px; transition: background 0.2s; }
+        .print-btn:hover { background-color: #34495e; }
+
+        @media print {
+            .print-btn { display: none; }
+            body { padding: 0; background: white; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="brand-section">
+            <h1 class="company-name">Holland Family<br>Home Services, Inc.</h1>
+            <div class="company-details">
+                <span>70 Copperhead Trail</span>
+                <span>Murphy, NC 28906</span>
+                <span>Owner: Luke Holland</span>
+            </div>
+        </div>
+        <div class="document-info">
+            <span class="proposal-badge">Proposal</span>
+            <div class="info-group"><span class="info-label">Prepared For</span><span class="info-value">Mandy Babbit</span></div>
+            <div class="info-group"><span class="info-label">Project</span><span class="info-value">New House Build (M_D)</span></div>
+            <div class="info-group"><span class="info-label">Date</span><span class="info-value" id="currentDate"></span></div>
+        </div>
+    </header>
+
+    <div class="section-header">
+        <h2 class="section-title">Project Scope</h2>
+        <div class="section-line"></div>
+    </div>
+    <p class="scope-text">Proposal for labor and materials to hang, tape, and finish drywall based on the submitted plans and document "M_D_New_House.11.13.25.pdf". Includes all necessary corner bead, joint compound, and tape. Work to be performed to a paint-ready finish.</p>
+
+    <div class="details-grid">
+        <div class="detail-box">
+            <strong>Standard Specifications</strong>
+            <ul><li>1/2" Sag-Resistant Ceiling Board</li><li>Mold-Resistant Board in Wet Areas</li><li>Clean-up included</li></ul>
+        </div>
+        <div class="detail-box">
+            <strong>Finish Level</strong>
+            <ul><li>Standard Level 4 Finish</li><li>"Mid-Flex" Structural Corner on Peaks</li><li>All debris scraped and swept</li></ul>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2 class="section-title">Configuration & Options</h2>
+        <div class="section-line"></div>
+    </div>
+    
+    <div class="options-wrapper">
+        <div class="option-group">
+            <h3 class="option-title">1. Ceiling / Wall Height</h3>
+            <label class="radio-label">
+                <input type="radio" name="ceilingOption" value="high" checked onchange="updateProposal()">
+                <div class="radio-text"><span class="main-text">Option A: 9'4" Ceilings (Vaulted)</span><span class="sub-text">Includes 12' board installation to minimize joints, vaulted ceiling labor, and high-wall hanging logic.</span></div>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="ceilingOption" value="standard" onchange="updateProposal()">
+                <div class="radio-text"><span class="main-text">Option B: 8'0" Standard Ceilings</span><span class="sub-text">Optimized with 12' boards to minimize butt joints on walls and ceilings.</span></div>
+            </label>
+        </div>
+
+        <div class="option-group">
+            <h3 class="option-title">2. Material Supply</h3>
+            <label class="radio-label">
+                <input type="radio" name="supplyOption" value="contractor" checked onchange="updateProposal()">
+                <div class="radio-text"><span class="main-text">Contractor Supplies & Delivers</span><span class="sub-text">We handle ordering, delivery, and stocking of all drywall and accessories.</span></div>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="supplyOption" value="customer" onchange="updateProposal()">
+                <div class="radio-text"><span class="main-text">Customer Supplies & Delivers</span><span class="sub-text">Customer is responsible for ordering and delivering materials to the job site per the Takeoff Appendix.</span></div>
+            </label>
+        </div>
+
+        <div class="option-group">
+            <h3 class="option-title">3. Upgrades & Add-ons</h3>
+            <label class="radio-label">
+                <input type="checkbox" id="returnsOption" checked onchange="updateProposal()">
+                <div class="radio-text"><span class="main-text">Finish Window Returns with Drywall</span><span class="sub-text">Install corner bead and finish drywall into window jambs (Labor & Material included).</span></div>
+            </label>
+            <div style="margin: 15px 0; border-top: 1px dashed #eee;"></div>
+            <label class="radio-label">
+                <input type="checkbox" id="prefabOption" onchange="handleShowerSelection('prefab')">
+                <div class="radio-text"><span class="main-text">Prefabricated Shower Surrounds</span><span class="sub-text">Select this if using 1-piece prefab units. <strong>Deducts</strong> cost of shower drywall.</span></div>
+            </label>
+            <label class="radio-label">
+                <input type="checkbox" id="durockOption" onchange="handleShowerSelection('durock')">
+                <div class="radio-text"><span class="main-text">Upgrade Showers to Durock Cement Board</span><span class="sub-text">Replace standard green board in shower stalls with 1/2" Cement Board.</span></div>
+            </label>
+        </div>
+    </div>
+
+    <div class="total-section">
+        <div class="total-row"><span>Subtotal</span><span id="displaySubtotal">$0.00</span></div>
+        <div class="total-row"><span>Sales Tax (Materials 7%)</span><span id="displayTax">$0.00</span></div>
+        <div class="total-row final"><span>ESTIMATED TOTAL</span><span id="displayTotal">$0.00</span></div>
+        <p style="font-size: 13px; color: #777; text-align: right; margin-top: 10px;">*Payment terms: 50% Deposit, 50% Upon Completion.</p>
+    </div>
+
+    <div class="signature-grid">
+        <div class="sign-box"><span class="sign-name">Luke Holland</span><span class="sign-role">Holland Family Home Services, Inc.</span></div>
+        <div class="sign-box"><span class="sign-name">Mandy Babbit</span><span class="sign-role">Client Acceptance</span></div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">PRINT PROPOSAL / SAVE AS PDF</button>
+
+    <div class="appendix">
+        <h4>Appendix: Material Takeoff Reference</h4>
+        <p style="font-size: 13px; color: #666; margin-bottom: 15px;"><em>Refer to this list if "Customer Supplies Materials" is selected. Based on Lowe's Quote #231402613.</em></p>
+        
+        <table>
+            <thead><tr><th>Material</th><th>Product Detail</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+            
+            <!-- HIGH CEILING TAKEOFF -->
+            <tbody id="takeoff-high">
+                <tr><td>Regular Drywall</td><td>Gold Bond High Strength LITE (12')</td><td>$19.04</td><td>80</td><td>$1,523.20</td></tr>
+                <tr><td>Regular Drywall</td><td>Gold Bond High Strength LITE (8')</td><td>$14.26</td><td>30</td><td>$427.80</td></tr>
+                <tr><td>MMR Drywall</td><td>CertainTeed M2Tech (8')</td><td>$18.02</td><td>22</td><td>$396.44</td></tr>
+                <tr><td>Corner Bead</td><td>ClarkDietrich Metal 90 (10')</td><td>$4.65</td><td>25</td><td>$116.25</td></tr>
+                <tr><td>Flex Corner</td><td>ClarkDietrich Mid-Flex</td><td>$41.63</td><td>1</td><td>$41.63</td></tr>
+                <tr><td>Mud (Taping)</td><td>SHEETROCK All-Purpose (Green)</td><td>$20.18</td><td>4</td><td>$80.72</td></tr>
+                <tr><td>Mud (Finish)</td><td>SHEETROCK Plus 3 (Lightweight)</td><td>$19.49</td><td>12</td><td>$233.88</td></tr>
+                <tr><td>Tape</td><td>SHEETROCK Paper Tape</td><td>$4.02</td><td>12</td><td>$48.24</td></tr>
+                <tr><td>Screws</td><td>PRO-FIT Coarse 25lb</td><td>$39.98</td><td>2</td><td>$79.96</td></tr>
+                <tr><td>Screws (Misc)</td><td>Est. 2" / Misc</td><td>Est.</td><td>1</td><td>$30.00</td></tr>
+            </tbody>
+
+            <!-- STANDARD CEILING TAKEOFF -->
+            <tbody id="takeoff-standard" class="hidden-row">
+                <tr><td>Regular Drywall</td><td>Gold Bond High Strength LITE (12')</td><td>$19.04</td><td>80</td><td>$1,523.20</td></tr>
+                <tr><td>Regular Drywall</td><td>Gold Bond High Strength LITE (8')</td><td>$14.26</td><td>10</td><td>$142.60</td></tr>
+                <tr><td>MMR Drywall</td><td>CertainTeed M2Tech (8')</td><td>$18.02</td><td>20</td><td>$360.40</td></tr>
+                <tr><td>Corner Bead</td><td>ClarkDietrich Metal 90 (10')</td><td>$4.65</td><td>25</td><td>$116.25</td></tr>
+                <tr><td>Flex Corner</td><td><em>N/A (Flat Ceiling)</em></td><td>$0.00</td><td>0</td><td>$0.00</td></tr>
+                <tr><td>Mud (Taping)</td><td>SHEETROCK All-Purpose (Green)</td><td>$20.18</td><td>3</td><td>$60.54</td></tr>
+                <tr><td>Mud (Finish)</td><td>SHEETROCK Plus 3 (Lightweight)</td><td>$19.49</td><td>10</td><td>$194.90</td></tr>
+                <tr><td>Tape</td><td>SHEETROCK Paper Tape</td><td>$4.02</td><td>10</td><td>$40.20</td></tr>
+                <tr><td>Screws</td><td>PRO-FIT Coarse 25lb</td><td>$39.98</td><td>2</td><td>$79.96</td></tr>
+                <tr><td>Screws (Misc)</td><td>Est. 2" / Misc</td><td>Est.</td><td>1</td><td>$30.00</td></tr>
+            </tbody>
+
+            <!-- WINDOW RETURNS ADD-ON -->
+            <tbody id="takeoff-returns" class="hidden-row">
+                <tr class="returns-header"><td colspan="5">+ Window Returns Add-on Materials</td></tr>
+                <tr class="returns-row"><td>Corner Bead</td><td>ClarkDietrich Metal 90 (10')</td><td>$4.65</td><td>20</td><td>$93.00</td></tr>
+                <tr class="returns-row"><td>Regular Drywall</td><td>Gold Bond High Strength LITE (8')</td><td>$14.26</td><td>2</td><td>$28.52</td></tr>
+                <tr class="returns-row"><td>Mud (Finish)</td><td>SHEETROCK Plus 3 (Lightweight)</td><td>$19.49</td><td>2</td><td>$38.98</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size: 12px; color: #666; font-style: italic;">*Durock/Prefab deductions are calculated as line items in the price, but not shown in this general material list.</p>
+    </div>
+</div>
+
+<script>
+    // --- COST DATA ---
+    const profitMargin = 0.20; // 20% Markup on Cost
+    const taxRate = 0.07;      // 7% Sales Tax on Material
+
+    // Internal Cost Breakdown (Labor + Material Base Costs)
+    const costs = {
+        high: { labor: 5440.00, material: 2980.00 },
+        // Standard Material = $2542.40 based on switching to 12' boards
+        standard: { labor: 5120.00, material: 2542.40 },
+        returns: { labor: 550.00, material: 160.00 },
+        durock: { labor: 210.00, material: 120.00 },
+        prefabDeduction: { labor: -150.00, material: -90.10 }
+    };
+
+    // --- MAIN FUNCTION: UPDATE PROPOSAL ---
+    function updateProposal() {
+        // 1. Determine Selected Ceiling
+        let selectedCeiling = 'high';
+        const ceilingRadios = document.getElementsByName('ceilingOption');
+        for (let i = 0; i < ceilingRadios.length; i++) {
+            if (ceilingRadios[i].checked) selectedCeiling = ceilingRadios[i].value;
+        }
+
+        // 2. Update Base Table Visibility
+        const highTable = document.getElementById('takeoff-high');
+        const standardTable = document.getElementById('takeoff-standard');
+        
+        if (selectedCeiling === 'high') {
+            highTable.style.display = 'table-row-group';
+            standardTable.style.display = 'none';
+        } else {
+            highTable.style.display = 'none';
+            standardTable.style.display = 'table-row-group';
+        }
+
+        // 3. Update Returns Table Visibility
+        const returnsTable = document.getElementById('takeoff-returns');
+        if (document.getElementById('returnsOption').checked) {
+            returnsTable.style.display = 'table-row-group';
+        } else {
+            returnsTable.style.display = 'none';
+        }
+
+        // 4. Run Calculation
+        calculateTotal(selectedCeiling);
+    }
+
+    function calculateTotal(selectedCeiling) {
+        let baseLabor = 0;
+        let baseMaterial = 0;
+        let supplier = 'contractor';
+
+        // Get Supply Option
+        const supplyRadios = document.getElementsByName('supplyOption');
+        for (let i = 0; i < supplyRadios.length; i++) {
+            if (supplyRadios[i].checked) supplier = supplyRadios[i].value;
+        }
+
+        // Add Base Costs
+        baseLabor += costs[selectedCeiling].labor;
+        if (supplier === 'contractor') {
+            baseMaterial += costs[selectedCeiling].material;
+        }
+
+        // Returns Option
+        if (document.getElementById('returnsOption').checked) {
+            baseLabor += costs.returns.labor;
+            if (supplier === 'contractor') baseMaterial += costs.returns.material;
+        }
+
+        // Shower Options
+        if (document.getElementById('prefabOption').checked) {
+            baseLabor += costs.prefabDeduction.labor;
+            if (supplier === 'contractor') baseMaterial += costs.prefabDeduction.material;
+        } else if (document.getElementById('durockOption').checked) {
+            baseLabor += costs.durock.labor;
+            if (supplier === 'contractor') baseMaterial += costs.durock.material;
+        }
+
+        // Apply Profit Markup (20%)
+        let sellingLabor = baseLabor * (1 + profitMargin);
+        let sellingMaterial = baseMaterial * (1 + profitMargin);
+
+        // Calculate Tax (7% on Material Only)
+        let tax = 0;
+        if (supplier === 'contractor') {
+            tax = sellingMaterial * taxRate;
+        }
+
+        // Totals
+        if (sellingLabor < 0) sellingLabor = 0;
+        if (sellingMaterial < 0) sellingMaterial = 0;
+
+        const subtotal = sellingLabor + sellingMaterial;
+        const total = subtotal + tax;
+
+        // Display
+        document.getElementById('displaySubtotal').innerText = formatMoney(subtotal);
+        document.getElementById('displayTax').innerText = formatMoney(tax);
+        document.getElementById('displayTotal').innerText = formatMoney(total);
+    }
+
+    // --- HELPER: Handle Shower Toggle ---
+    function handleShowerSelection(type) {
+        const prefab = document.getElementById('prefabOption');
+        const durock = document.getElementById('durockOption');
+
+        if (type === 'prefab' && prefab.checked) {
+            durock.checked = false;
+            durock.disabled = true;
+        } else if (type === 'prefab' && !prefab.checked) {
+            durock.disabled = false;
+        } else if (type === 'durock' && durock.checked) {
+            prefab.checked = false;
+        }
+        updateProposal();
+    }
+
+    // --- HELPER: Format Money ---
+    function formatMoney(amount) {
+        return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Initialize logic on load
+    document.getElementById('currentDate').innerText = new Date().toLocaleDateString();
+    window.onload = updateProposal;
+
+</script>
+
+</body>
+</html>
